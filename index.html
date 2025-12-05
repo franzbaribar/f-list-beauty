@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop curated beauty products at The F-List Beauty. Handpicked makeup, skincare, and beauty essentials for every skin type and mood. Curated by Franz, loved by you.">
+    <meta name="keywords" content="beauty products, makeup, skincare, cosmetics, Franz beauty, curated beauty, Gen Z makeup">
+    <meta name="author" content="The F-List Beauty">
+    <meta property="og:title" content="Shop - The F-List Beauty">
+    <meta property="og:description" content="Discover curated beauty essentials. From everyday staples to showstopping looks.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>The F-List Beauty | Curated by Franz. Loved by you.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFE6EE 0%, #E6E6FA 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-content {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+        }
+
+        .loading-logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: #D8A1A1;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            font-family: 'Brush Script MT', cursive;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .loading-tagline {
+            font-size: 20px;
+            color: #C8A2C8;
+            font-style: italic;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.5s forwards;
+            font-family: 'Georgia', serif;
+        }
+
+        .loading-animation {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+        }
+
+        .loading-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: rotate 2s linear infinite;
+        }
+
+        .loading-circle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent, transparent 40%, #D8A1A1);
+            filter: blur(20px);
+        }
+
+        .loading-circle:nth-child(1) {
+            background: linear-gradient(45deg, #F4C2C2, #D8A1A1);
+            animation-delay: 0s;
+        }
+
+        .loading-circle:nth-child(2) {
+            background: linear-gradient(45deg, #B0E0E6, #C8A2C8);
+            animation-delay: -0.5s;
+        }
+
+        .loading-circle:nth-child(3) {
+            background: linear-gradient(45deg, #F0E68C, #F4C2C2);
+            animation-delay: -1s;
+        }
+
+        .loading-progress {
+            width: 200px;
+            height: 3px;
+            background: rgba(216, 161, 161, 0.2);
+            border-radius: 3px;
+            margin: 20px auto 0;
+            overflow: hidden;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #D8A1A1, #C8A2C8);
+            border-radius: 3px;
+            animation: loadingProgress 2.5s ease-in-out forwards;
+        }
+
+        .loading-text {
+            color: #D8A1A1;
+            font-size: 14px;
+            margin-top: 20px;
+            font-family: 'Georgia', serif;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes loadingProgress {
+            0% {
+                width: 0%;
+            }
+            20% {
+                width: 25%;
+            }
+            40% {
+                width: 50%;
+            }
+            60% {
+                width: 75%;
+            }
+            80% {
+                width: 90%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        .loading-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .loading-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #D8A1A1;
+            border-radius: 50%;
+            animation: floatUp 3s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .loading-dot:nth-child(1) {
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+            background: #F4C2C2;
+        }
+
+        .loading-dot:nth-child(2) {
+            top: 60%;
+            left: 80%;
+            animation-delay: 0.5s;
+            background: #B0E0E6;
+        }
+
+        .loading-dot:nth-child(3) {
+            top: 80%;
+            left: 30%;
+            animation-delay: 1s;
+            background: #C8A2C8;
+        }
+
+        .loading-dot:nth-child(4) {
+            top: 30%;
+            left: 70%;
+            animation-delay: 1.5s;
+            background: #F0E68C;
+        }
+
+        .loading-dot:nth-child(5) {
+            top: 70%;
+            left: 10%;
+            animation-delay: 2s;
+            background: #D8A1A1;
+        }
+
+        @keyframes floatUp {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-30px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--pale-pink);
+            color: var(--black);
+            overflow-x: hidden;
+            position: relative;
+            opacity: 0;
+            animation: fadeInContent 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInContent {
+            to {
+                opacity: 1;
+            }
+        }
+
+        :root {
+            --pale-pink: #FFE6EE;
+            --soft-lavender: #E6E6FA;
+            --blush-rose: #F4C2C2;
+            --powder-blue: #B0E0E6;
+            --pearl-white: #F8F8FF;
+            --soft-gold: #F0E68C;
+            --dusty-rose: #D8A1A1;
+            --lilac: #C8A2C8;
+            --black: #5A5A5A;
+            --white: #ffffff;
+        }
+
+        /* Animated floating cosmetic elements */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            background: linear-gradient(45deg, var(--soft-lavender), var(--powder-blue));
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 85%;
+            background: linear-gradient(45deg, var(--blush-rose), var(--dusty-rose));
+            animation-delay: -3s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 85%;
+            background: linear-gradient(45deg, var(--soft-gold), var(--lilac));
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 15%;
+            background: linear-gradient(45deg, var(--powder-blue), var(--soft-lavender));
+            animation-delay: -7s;
+        }
+
+        .floating-element:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 50%;
+            left: 5%;
+            background: linear-gradient(45deg, var(--lilac), var(--blush-rose));
+            animation-delay: -9s;
+        }
+
+        .floating-element:nth-child(6) {
+            width: 90px;
+            height: 90px;
+            top: 60%;
+            left: 70%;
+            background: linear-gradient(45deg, var(--soft-gold), var(--powder-blue));
+            animation-delay: -11s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                border-radius: 50%;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+                border-radius: 40% 60% 70% 30%;
+            }
+            50% {
+                transform: translateY(10px) rotate(180deg);
+                border-radius: 60% 40% 30% 70%;
+            }
+            75% {
+                transform: translateY(-15px) rotate(270deg);
+                border-radius: 30% 70% 60% 40%;
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border-bottom: 1px solid rgba(216, 161, 161, 0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dusty-rose);
+            letter-spacing: 1px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dusty-rose);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--lilac);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--soft-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 150px 80px 80px;
+            background: linear-gradient(135deg, var(--pale-pink) 0%, var(--soft-lavender) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 194, 194, 0.2) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 300;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-tagline {
+            font-size: 32px;
+            color: var(--lilac);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+            font-family: 'Georgia', serif;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #777;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-family: 'Georgia', serif;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 18px 45px;
+            background: linear-gradient(45deg, var(--dusty-rose), var(--lilac));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(216, 161, 161, 0.3);
+            display: inline-block;
+            border: none;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(216, 161, 161, 0.4);
+            background: linear-gradient(45deg, var(--lilac), var(--dusty-rose));
+        }
+
+        .btn-secondary {
+            padding: 18px 45px;
+            background: transparent;
+            color: var(--dusty-rose);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            border: 2px solid var(--dusty-rose);
+            transition: all 0.3s;
+            display: inline-block;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--dusty-rose);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 2;
+            animation: fadeInRight 1s ease;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.5s;
+            border: 8px solid white;
+        }
+
+        .hero-image-container:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .values-section {
+            padding: 120px 80px;
+            background: var(--pearl-white);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 80px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: var(--pale-pink);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(216, 161, 161, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(240, 230, 140, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .value-card:hover::before {
+            left: 100%;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--soft-gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .value-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--soft-lavender), var(--powder-blue));
+            border-radius: 50%;
+            line-height: 80px;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .value-card h3 {
+            font-size: 24px;
+            color: var(--dusty-rose);
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .value-card p {
+            font-size: 16px;
+            color: #777;
+            line-height: 1.7;
+            font-family: 'Georgia', serif;
+        }
+
+        .social-proof {
+            padding: 120px 80px;
+            background: linear-gradient(135deg, var(--soft-lavender) 0%, var(--pale-pink) 100%);
+            position: relative;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(216, 161, 161, 0.2);
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--blush-rose), var(--powder-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .testimonial-content {
+            padding: 25px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-family: 'Georgia', serif;
+        }
+
+        .testimonial-author {
+            font-weight: 500;
+            color: var(--dusty-rose);
+            font-size: 14px;
+            font-family: 'Georgia', serif;
+        }
+
+        .newsletter-section {
+            padding: 100px 80px;
+            background: linear-gradient(45deg, var(--dusty-rose), var(--lilac));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .newsletter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-container h2 {
+            font-size: 42px;
+            color: var(--dusty-rose);
+            margin-bottom: 15px;
+            font-weight: 300;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .newsletter-offer {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--soft-gold), var(--powder-blue));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+        }
+
+        .newsletter-description {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 35px;
+            font-family: 'Georgia', serif;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 20px 30px;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--dusty-rose);
+        }
+
+        .newsletter-form button {
+            padding: 20px 45px;
+            background: linear-gradient(45deg, var(--dusty-rose), var(--lilac));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            white-space: nowrap;
+            font-family: 'Georgia', serif;
+        }
+
+        .newsletter-form button:hover {
+            background: linear-gradient(45deg, var(--lilac), var(--dusty-rose));
+            transform: scale(1.05);
+        }
+
+        .newsletter-privacy {
+            font-size: 13px;
+            color: #aaa;
+            font-family: 'Georgia', serif;
+        }
+
+        footer {
+            padding: 60px 80px 40px;
+            background: var(--pearl-white);
+            color: var(--black);
+            border-top: 1px solid rgba(216, 161, 161, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 28px;
+            color: var(--dusty-rose);
+            margin-bottom: 15px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .footer-brand p {
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--pale-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dusty-rose);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(216, 161, 161, 0.3);
+        }
+
+        .social-links a:hover {
+            background: var(--dusty-rose);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: color 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .footer-links a:hover {
+            color: var(--lilac);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(216, 161, 161, 0.2);
+            color: #aaa;
+            font-size: 14px;
+            font-family: 'Georgia', serif;
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 120px 40px 60px;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .hero-tagline {
+                font-size: 26px;
+            }
+
+            nav {
+                padding: 20px 40px;
+            }
+
+            .values-section,
+            .social-proof,
+            .newsletter-section {
+                padding: 80px 40px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-tagline {
+                font-size: 22px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-container {
+                padding: 40px 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .values-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+
+            .loading-logo {
+                font-size: 36px;
+            }
+
+            .loading-tagline {
+                font-size: 18px;
+            }
+
+            .loading-animation {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-dots">
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+        </div>
+        <div class="loading-content">
+            <div class="loading-logo">The F-List Beauty</div>
+            <div class="loading-tagline">Curated by Franz. Loved by you.</div>
+            <div class="loading-animation">
+                <div class="loading-circle"></div>
+                <div class="loading-circle"></div>
+                <div class="loading-circle"></div>
+            </div>
+            <div class="loading-progress">
+                <div class="loading-progress-bar"></div>
+            </div>
+            <div class="loading-text">Loading beauty essentials...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="floating-bg">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <nav>
+        <div class="logo">The F-List Beauty</div>
+        <div class="nav-links">
+            <a href="shop.html">Shop</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The F-List Beauty</h1>
+            <p class="hero-tagline">Curated by Franz. Loved by you.</p>
+            <p class="hero-description">
+                Discover a carefully curated collection of beauty essentials that celebrate your unique style. From everyday staples to showstopping looks, we bring you only the best.
+            </p>
+            <div class="cta-buttons">
+                <a href="#shop" class="btn-primary">Shop Now</a>
+                <a href="#about" class="btn-secondary">Explore Products</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&h=1000&fit=crop" alt="Beauty Products" onerror="this.style.background='linear-gradient(135deg, #F4C2C2, #B0E0E6)'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center'; this.innerHTML='<span style=\'color:white; font-size:48px;\'>💄</span>';">
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section" id="about">
+        <h2 class="section-title">Why Choose The F-List?</h2>
+        <p class="section-subtitle">Because your beauty routine deserves only the best</p>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">✨</div>
+                <h3>Curated Selection</h3>
+                <p>Handpicked products that actually work. No fluff, just results that make you feel amazing and confident in your own skin.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💖</div>
+                <h3>Gen Z Vibes</h3>
+                <p>Beauty products that match your energy. Bold, authentic, and unapologetically you. Express yourself without limits.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🌈</div>
+                <h3>For Every Mood</h3>
+                <p>Whether you're going soft glam or full beat, we've got the products to match your vibe and make every day special.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-proof" id="reviews">
+        <h2 class="section-title">Loved by Our Community</h2>
+        <p class="section-subtitle">Real reviews from real beauties</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-image">💄</div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">"Obsessed with everything I got! The quality is insane and Franz really knows how to pick the best products. My makeup game has never been stronger!"</p>
+                    <p class="testimonial-author">@bellaglows ⭐⭐⭐⭐⭐</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-image">✨</div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">"Finally found a beauty brand that gets it. The products are chef's kiss and the packaging? Absolutely stunning. 10/10 recommend!"</p>
+                    <p class="testimonial-author">@sophiestyle ⭐⭐⭐⭐⭐</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-image">💅</div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">"This is THE place for quality beauty products. I've tried so many brands but The F-List consistently delivers. My go-to for everything!"</p>
+                    <p class="testimonial-author">@glamwithgrace ⭐⭐⭐⭐⭐</p>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-image">🌟</div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">"Can we talk about how amazing these products are? My skin has never looked better and I'm getting compliments every single day. Thank you Franz!"</p>
+                    <p class="testimonial-author">@radiantrachel ⭐⭐⭐⭐⭐</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2>Join the F-List</h2>
+            <div class="newsletter-offer">Get 10% off your first order!</div>
+            <p class="newsletter-description">
+                Subscribe to get exclusive drops, beauty tips, and major deals straight to your inbox. Plus, be the first to know about new product launches!
+            </p>
+            <form class="newsletter-form" onsubmit="handleSubmit(event)">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <p class="newsletter-privacy">We respect your privacy. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>The F-List Beauty</h3>
+                <p>Curated by Franz. Loved by you. Your destination for premium beauty products that celebrate individuality and self-expression.</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">🎵</a>
+                    <a href="#">📌</a>
+                    <a href="#">💌</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">Sale</a>
+                <a href="#">Gift Sets</a>
+            </div>
+            <div class="footer-links">
+                <h4>About</h4>
+                <a href="#">Our Story</a>
+                <a href="#">Meet Franz</a>
+                <a href="#">Sustainability</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The F-List Beauty. All rights reserved. Curated by Franz. Loved by you. ✨</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loading screen functionality
+        window.addEventListener('load', function() {
+            // Simulate loading time (you can remove this in production)
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.classList.add('hidden');
+                
+                // Enable scrolling after loading
+                document.body.style.overflow = 'visible';
+            }, 2500); // 2.5 seconds loading time
+        });
+
+        // Prevent scrolling during loading
+        document.body.style.overflow = 'hidden';
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            alert('Welcome to The F-List! 💖 Check your inbox for your 10% discount code!');
+            input.value = '';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.value-card, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

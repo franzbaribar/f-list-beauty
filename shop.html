@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop curated beauty products at The F-List Beauty. Handpicked makeup, skincare, and beauty essentials for every skin type and mood. Curated by Franz, loved by you.">
+    <meta name="keywords" content="beauty products, makeup, skincare, cosmetics, Franz beauty, curated beauty, Gen Z makeup">
+    <meta name="author" content="The F-List Beauty">
+    <meta property="og:title" content="Shop - The F-List Beauty">
+    <meta property="og:description" content="Discover curated beauty essentials. From everyday staples to showstopping looks.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Shop - The F-List Beauty</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pale-pink: #FFE6EE;
+            --soft-lavender: #E6E6FA;
+            --blush-rose: #F4C2C2;
+            --powder-blue: #B0E0E6;
+            --pearl-white: #F8F8FF;
+            --soft-gold: #F0E68C;
+            --dusty-rose: #D8A1A1;
+            --lilac: #C8A2C8;
+            --black: #5A5A5A;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--pearl-white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(216, 161, 161, 0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dusty-rose);
+            letter-spacing: 1px;
+            font-family: 'Brush Script MT', cursive;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dusty-rose);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--lilac);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--soft-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .shop-header {
+            padding: 140px 80px 60px;
+            background: linear-gradient(135deg, var(--pale-pink) 0%, var(--soft-lavender) 100%);
+            text-align: center;
+        }
+
+        .shop-header h1 {
+            font-size: 56px;
+            font-weight: 300;
+            color: var(--dusty-rose);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .shop-header p {
+            font-size: 18px;
+            color: #777;
+            font-style: italic;
+        }
+
+        .shop-controls {
+            padding: 40px 80px 30px;
+            background: white;
+            border-bottom: 1px solid rgba(216, 161, 161, 0.2);
+            position: static;
+            top: 90px;
+            z-index: 100;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 18px 50px 18px 25px;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--dusty-rose);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dusty-rose);
+            font-size: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .filter-group select {
+            padding: 12px 40px 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            background: white;
+            font-family: 'Georgia', serif;
+            color: var(--black);
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D8A1A1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            min-width: 280px;
+        }
+
+        .filter-group select:hover {
+            border-color: #f0d0d0;
+            box-shadow: 0 4px 15px rgba(216, 161, 161, 0.1);
+        }
+
+        .filter-group select:focus {
+            border-color: var(--dusty-rose);
+            box-shadow: 0 4px 20px rgba(216, 161, 161, 0.15);
+        }
+
+        /* Optgroup Styling - Main Category Headers */
+        .filter-group select optgroup {
+            font-family: 'Georgia', serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--dusty-rose);
+            padding: 10px 15px 5px 15px;
+            background-color: #fef9f9;
+            border-bottom: 1px solid #f5eaea;
+            margin-top: 5px;
+            letter-spacing: 0.3px;
+            font-style: normal;
+        }
+
+        /* Add a subtle top border for the first optgroup */
+        .filter-group select optgroup:first-of-type {
+            border-top: 1px solid #f5eaea;
+            margin-top: 8px;
+        }
+
+        /* Subcategory options styling */
+        .filter-group select option {
+            padding: 10px 20px;
+            font-size: 14.5px;
+            color: #555;
+            background-color: white;
+            font-family: 'Georgia', serif;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        /* Indent subcategory options */
+        .filter-group select optgroup option {
+            padding-left: 32px;
+            position: relative;
+            margin: 3px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* Add a decorative bullet for subcategories */
+        .filter-group select optgroup option::before {
+            content: "›";
+            color: var(--dusty-rose);
+            position: absolute;
+            left: 20px;
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        /* Style for "All Categories" option */
+        .filter-group select option[value=""] {
+            font-weight: 600;
+            color: #333;
+            background-color: #fcf9f9;
+            padding: 14px 20px;
+            border-bottom: 1px dashed #eee;
+            margin-bottom: 5px;
+            font-size: 15px;
+            position: relative;
+        }
+
+        /* Add a subtle indicator for "All Categories" */
+        .filter-group select option[value=""]::after {
+            content: "✨";
+            position: absolute;
+            right: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Hover state for options (works in modern browsers) */
+        .filter-group select option:hover,
+        .filter-group select option:focus {
+            background-color: #fdf5f5 !important;
+            border-left: 2px solid var(--dusty-rose);
+        }
+
+        /* Style for selected option */
+        .filter-group select option:checked {
+            background-color: #fdf5f5;
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        /* Custom scrollbar for the dropdown */
+        .filter-group select::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .filter-group select::-webkit-scrollbar-track {
+            background: #fcf9f9;
+            border-radius: 4px;
+            margin: 5px;
+        }
+
+        .filter-group select::-webkit-scrollbar-thumb {
+            background: #f0d0d0;
+            border-radius: 4px;
+            border: 2px solid #fcf9f9;
+        }
+
+        .filter-group select::-webkit-scrollbar-thumb:hover {
+            background: var(--dusty-rose);
+        }
+
+        /* For Firefox */
+        .filter-group select {
+            scrollbar-width: thin;
+            scrollbar-color: #f0d0d0 #fcf9f9;
+        }
+
+        /* Optional: Add a subtle gradient to the dropdown */
+        .filter-group select {
+            background-color: white;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D8A1A1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"),
+                linear-gradient(to bottom, transparent 0%, rgba(253, 245, 245, 0.1) 100%);
+        }
+
+        /* For smaller screens */
+        @media (max-width: 768px) {
+            .filter-group select {
+                min-width: 250px;
+                padding: 10px 35px 10px 15px;
+                font-size: 14.5px;
+            }
+            
+            .filter-group select optgroup option {
+                padding-left: 28px;
+            }
+            
+            .filter-group select optgroup option::before {
+                left: 16px;
+            }
+        }
+
+        /* For very small screens */
+        @media (max-width: 480px) {
+            .filter-group select {
+                min-width: 200px;
+                font-size: 14px;
+            }
+        }
+
+        .clear-filters {
+            padding: 12px 25px;
+            background: transparent;
+            color: var(--dusty-rose);
+            border: 2px solid var(--dusty-rose);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .clear-filters:hover {
+            background: var(--dusty-rose);
+            color: white;
+        }
+
+        .products-section {
+            padding: 60px 80px;
+            min-height: 70vh;
+        }
+
+        .results-info {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #888;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+            max-width: 1600px;
+            margin: 0 auto 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(216, 161, 161, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--blush-rose), var(--powder-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--dusty-rose);
+        }
+
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 20px;
+            color: var(--dusty-rose);
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-price {
+            font-size: 24px;
+            color: var(--lilac);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .product-skin-type {
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-rating {
+            color: var(--soft-gold);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--dusty-rose), var(--lilac));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(45deg, var(--lilac), var(--dusty-rose));
+            transform: scale(1.02);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 40px 0;
+        }
+
+        .page-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--dusty-rose);
+            background: white;
+            color: var(--dusty-rose);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--dusty-rose);
+            color: white;
+        }
+
+        .page-btn.active {
+            background: var(--dusty-rose);
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-dots {
+            color: var(--dusty-rose);
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .no-results-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            font-size: 28px;
+            color: var(--dusty-rose);
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        footer {
+            padding: 60px 80px 40px;
+            background: var(--pearl-white);
+            color: var(--black);
+            border-top: 1px solid rgba(216, 161, 161, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 28px;
+            color: var(--dusty-rose);
+            margin-bottom: 15px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .footer-brand p {
+            color: #888;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--pale-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dusty-rose);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(216, 161, 161, 0.3);
+        }
+
+        .social-links a:hover {
+            background: var(--dusty-rose);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--lilac);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(216, 161, 161, 0.2);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1400px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            nav, .shop-header, .shop-controls, .products-section, footer {
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .shop-header h1 {
+                font-size: 42px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .shop-header {
+                padding: 120px 20px 40px;
+            }
+
+            .shop-header h1 {
+                font-size: 36px;
+            }
+
+            .shop-controls {
+                padding: 30px 20px;
+                top: 70px;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group select {
+                width: 100%;
+            }
+
+            .products-section {
+                padding: 40px 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 40px 20px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">The F-List Beauty</a>
+        <div class="nav-links">
+            <a href="shop.html">Shop</a>
+            <a href="index.html#about">About</a>
+        </div>
+    </nav>
+
+    <section class="shop-header">
+        <h1>Shop The Collection</h1>
+        <p>Curated beauty essentials, handpicked just for you</p>
+    </section>
+
+    <div class="shop-controls">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for products..." aria-label="Search products">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="filters">
+           <div class="filter-group">
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    
+                    <optgroup label="Lip Products">
+                        <option value="Lipstick">Lipstick (Bullet)</option>
+                        <option value="Liquid Lipstick">Liquid Lipstick</option>
+                        <option value="Lip Gloss">Lip Gloss</option>
+                        <option value="Lip Stain">Lip Stain</option>
+                        <option value="Lip Tint">Lip Tint</option>
+                        <option value="Lip Liner">Lip Liner</option>
+                        <option value="Lip Balm">Lip Balm</option>
+                        <option value="Lip Plumper">Lip Plumper</option>
+                    </optgroup>
+                    
+                    <optgroup label="Face Base">
+                        <option value="Foundation">Foundation</option>
+                        <option value="Skin Tint">Skin Tint</option>
+                        <option value="Cushion Compact">Cushion Compact</option>
+                        <option value="Concealer">Concealer</option>
+                        <option value="Color Corrector">Color Corrector</option>
+                        <option value="Face Primer">Face Primer</option>
+                        <option value="Setting Spray">Setting Spray</option>
+                        <option value="Setting Powder">Setting Powder</option>
+                    </optgroup>
+                    
+                    <optgroup label="Eye Products">
+                        <option value="Eyeshadow Palette">Eyeshadow Palette</option>
+                        <option value="Eyeliner Pen">Eyeliner Pen</option>
+                        <option value="Mascara">Mascara</option>
+                        <option value="False Lashes">False Lashes</option>
+                        <option value="Eyebrow Pencil">Eyebrow Pencil</option>
+                        <option value="Brow Gel">Brow Gel</option>
+                    </optgroup>
+                    
+                    <optgroup label="Cheek Products">
+                        <option value="Powder Blush">Powder Blush</option>
+                        <option value="Cream Blush">Cream Blush</option>
+                        <option value="Liquid Blush">Liquid Blush</option>
+                        <option value="Jelly Blush">Jelly Blush</option>
+                        <option value="Blush Stick">Blush Stick</option>
+                        <option value="Powder Bronzer">Powder Bronzer</option>
+                        <option value="Cream Bronzer">Cream Bronzer</option>
+                        <option value="Liquid Bronzer">Liquid Bronzer</option>
+                        <option value="Powder Highlighter">Powder Highlighter</option>
+                        <option value="Powder Contour">Powder Contour</option>
+                        <option value="Cream Contour">Cream Contour</option>
+                        <option value="Contour Stick">Contour Stick</option>
+                        <option value="Multi-Stick">Multi-Stick (Cheek/Lip/Eye)</option>
+                    </optgroup>
+                    
+                    <optgroup label="Makeup Tools">
+                        <option value="Face Brushes">Face Brushes</option>
+                        <option value="Eye Brushes">Eye Brushes</option>
+                        <option value="Makeup Sponges">Makeup Sponges</option>
+                        <option value="Makeup Sponges">Puff</option>
+                        <option value="Eyelash Curler">Eyelash Curler</option>
+                        <option value="Makeup Palette">Makeup Palette</option>
+                        <option value="Brush Cleaner">Brush Cleaner</option>
+                        <option value="Makeup Bag">Makeup Bag</option>
+                        <option value="Makeup Organizer">Makeup Organizer</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="skinTypeFilter">Skin Type</label>
+                <select id="skinTypeFilter" aria-label="Filter by skin type">
+                    <option value="">All Skin Types</option>
+                    <option value="All Skin Types">All Skin Types</option>
+                    <option value="Dry">Dry</option>
+                    <option value="Oily">Oily</option>
+                    <option value="Combination">Combination</option>
+                    <option value="Sensitive">Sensitive</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="priceFilter">Price Range</label>
+                <select id="priceFilter" aria-label="Filter by price">
+                    <option value="">All Prices</option>
+                    <option value="0-99">Under ₱100</option>
+                    <option value="100-300">₱100 - ₱300</option>
+                    <option value="301-500">₱301 - ₱500</option>
+                    <option value="501-1000000">₱500+</option>
+                </select>
+            </div>
+            <button class="clear-filters" onclick="clearFilters()">Clear Filters</button>
+        </div>
+    </div>
+
+    <section class="products-section">
+        <div class="results-info" id="resultsInfo"></div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="pagination" id="pagination"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>The F-List Beauty</h3>
+                <p>Curated by Franz. Loved by you. Your destination for premium beauty products that celebrate individuality and self-expression.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="TikTok">🎵</a>
+                    <a href="#" aria-label="Pinterest">📌</a>
+                    <a href="#" aria-label="Email">💌</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">Sale</a>
+                <a href="#">Gift Sets</a>
+            </div>
+            <div class="footer-links">
+                <h4>About</h4>
+                <a href="#">Our Story</a>
+                <a href="#">Meet Franz</a>
+                <a href="#">Sustainability</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 The F-List Beauty. All rights reserved. Curated by Franz. Loved by you. ✨</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1, 
+                name: "Ever Bilena Matte Bullet Lipstick", 
+                category: "Lipstick (Bullet)", 
+                price: 165.00,
+                description: "Neutral to bold shades perfect for all occasions.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "https://theskincarelibrary.com/cdn/shop/files/EverBilenaMatteLipstick_1000x.jpg?v=1721925621",
+                buyLink: "https://vt.tiktok.com/ZSHTE4CAb7LER-umv8K/"
+            },
+            {
+                id: 2, 
+                name: "Isyy Lip Bullet True Satin", 
+                category: "Lipstick (Bullet)", 
+                price: 349.00,
+                description: "Modern take on the classic bullet lipstick with a satin finish.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 3, 
+                name: "Maybelline Superstay Matte Ink Liquid Lipstick", 
+                category: "Liquid Lipstick", 
+                price: 449.00,
+                description: "Intense pigmentation with long-lasting wear.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 4, 
+                name: "Maybelline Superstay Vinyl Ink Liquid Lipstick", 
+                category: "Liquid Lipstick", 
+                price: 499.00,
+                description: "Transfer-proof vinyl finish for a bold look.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 5, 
+                name: "BLK Gloss Gel Tint", 
+                category: "Lip Gloss", 
+                price: 399.00,
+                description: "High-shine gloss with a hint of tint.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 6, 
+                name: "Careline Gloss Boss", 
+                category: "Lip Gloss", 
+                price: 275.00,
+                description: "Intense shine with moisturizing benefits.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 7, 
+                name: "Detail Glass Stain", 
+                category: "Lip Stain", 
+                price: 199.00,
+                description: "Perfect everyday lip color.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 8, 
+                name: "Careline Stain with Me", 
+                category: "Lip Stain", 
+                price: 360.00,
+                description: "Long-lasting lip stain with a natural finish.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 9, 
+                name: "Issy Gelee Lip Tint", 
+                category: "Lip Tint", 
+                price: 349.00,
+                description: "Non-sticky lip tint with a glossy finish.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 10, 
+                name: "Happy Skin Lip Mallow (Mini)", 
+                category: "Lip Tint", 
+                price: 349.00,
+                description: "Velvet matte lip tint with a soft finish.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "https://static.chemistwarehouse.co.nz/ams/media/pi/141914/ADD3_800.jpg",
+                buyLink: "https://example.com/product/1"
+            },
+            {
+                id: 11, 
+                name: "Squad Lip Fix", 
+                category: "Lip Liner", 
+                price: 149.00,
+                description: "Long-lasting lip liner for precise application.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 12, 
+                name: "GRWM Lip Contour", 
+                category: "Lip Liner", 
+                price: 249.00,
+                description: "Cream and fine gel lip liner.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 13, 
+                name: "Apollo Lip Balm (Pretty Pink)", 
+                category: "Lip Balm", 
+                price: 72.00,
+                description: "Nourishing lip treatment with a hint of color.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 14, 
+                name: "Freshiny Vitamin C Lip Glow", 
+                category: "Lip Balm", 
+                price: 398.00,
+                description: "Care for chapped, dull, and sensitive lips.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 15, 
+                name: "Asul Hydrating Lip Plumper", 
+                category: "Lip Plumper", 
+                price: 399.00,
+                description: "Plumps and hydrates lips for a fuller look.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 16, 
+                name: "Lucky Beauty Lip Spicer", 
+                category: "Lip Plumper", 
+                price: 349.00,
+                description: "Sweet and spicy lip plumper for a luscious pout.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 17, 
+                name: "Maybelline SuperStay Lummi Matte Foundation", 
+                category: "Foundation", 
+                price: 699.00,
+                description: "Look that stay matte and fresh for up to 30 hours.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 18, 
+                name: "BLK Fresh Radiant Glow Filter", 
+                category: "Foundation", 
+                price: 599.00,
+                description: "Lightweight foundation with a radiant finish.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 19, 
+                name: "Issy Active Skin Tint", 
+                category: "Skin Tint", 
+                price: 499.00,
+                description: "Perfect blend of skincare and makeup.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 20, 
+                name: "Colourette First Base (Mini)", 
+                category: "Skin Tint", 
+                price: 199.00,
+                description: "Demi-matte lightweight skin tint for a natural look.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 21, 
+                name: "Skintific Cover Glow Perfect Cushion", 
+                category: "Cushion Compact", 
+                price: 599.00,
+                description: "Covers blemishes while giving a dewy glow.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 22, 
+                name: "ChuChu Yummy Yum Skin Dewy Cushion", 
+                category: "Cushion Compact", 
+                price: 599.00,
+                description: "Self-setting cushion that gives a dewy finish.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 23, 
+                name: "Detail Fresh Filter Concealer", 
+                category: "Concealer", 
+                price: 249.00,
+                description: "Skincare-powdered concealer for a natural finish.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 24, 
+                name: "Sunnies Face Instant Brightening Concealer", 
+                category: "Concealer", 
+                price: 545.00,
+                description: "Brightening and lifting concealer for tired eyes.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 25, 
+                name: "GRWM Radiance Tint", 
+                category: "Color Corrector", 
+                price: 399.00,
+                description: "Hydrating color corrector for a radiant complexion.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 26, 
+                name: "Strokes Spot Veil Corrector", 
+                category: "Color Corrector", 
+                price: 448.00,
+                description: "Instantly neutralizes discoloration and blemishes.",
+                skinType: "All Skin Types", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 27, 
+                name: "Careline Instant Filter Primer", 
+                category: "Face Primer", 
+                price: 285.00,
+                description: "Minimize the look of pores and fine lines.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 28, 
+                name: "Shawill Long Wearing Primer", 
+                category: "Face Primer", 
+                price: 99.00,
+                description: "Hides imperfections and controls oil.",
+                skinType: "All Skin Types", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 29, 
+                name: "Zeesea Makeup Setting Spray", 
+                category: "Setting Spray", 
+                price: 349.00,
+                description: "Oily skin formula to keep makeup fresh all day.",
+                skinType: "Oily", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 30, 
+                name: "Azla Galaxy Setting Spray", 
+                category: "Setting Spray", 
+                price: 99.00,
+                description: "Dry skin formula for a dewy finish.",
+                skinType: "Dry", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 31, 
+                name: "GRWM Powder Rush", 
+                category: "Setting Powder", 
+                price: 549.00,
+                description: "Blurring and mattifying setting powder.",
+                skinType: "Oily", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 31, 
+                name: "GRWM Powder Rush", 
+                category: "Setting Powder", 
+                price: 549.00,
+                description: "Blurring and mattifying setting powder.",
+                skinType: "Oily", 
+                rating: 4, 
+                image: "",
+                buyLink: ""
+            },
+            {
+                id: 32, 
+                name: "Luxe Organix UV Matte Powder", 
+                category: "Setting Powder", 
+                price: 249.00,
+                description: "Weightless, shine-controlling loose powder",
+                skinType: "Combination", 
+                rating: 5, 
+                image: "",
+                buyLink: ""
+            },
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 12;
+        let filteredProducts = [...products];
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const startIdx = (currentPage - 1) * itemsPerPage;
+            const endIdx = startIdx + itemsPerPage;
+            const pageProducts = filteredProducts.slice(startIdx, endIdx);
+
+            if (pageProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results" style="grid-column: 1 / -1;">
+                        <div class="no-results-icon">🔍</div>
+                        <h3>No Products Found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+                document.getElementById('resultsInfo').textContent = 'No products found';
+                return;
+            }
+
+            grid.innerHTML = pageProducts.map(product => `
+                <article class="product-card">
+                    <div class="product-image">
+                        <span class="product-category">${product.category}</span>
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-name">${product.name}</h2>
+                        <div class="product-price">₱${product.price.toFixed(2)}</div>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-meta">
+                            <div class="product-skin-type">
+                                <span>🧴</span>
+                                <span>Best for: ${product.skinType}</span>
+                            </div>
+                            <div class="product-rating">
+                                <span>${'⭐'.repeat(product.rating)}</span>
+                                <span>Franz's Rating</span>
+                            </div>
+                        </div>
+                        <a href="${product.buyLink}" target="_blank" rel="noopener noreferrer" class="buy-btn">Buy Now</a>
+                    </div>
+                </article>
+            `).join('');
+
+            document.getElementById('resultsInfo').textContent = 
+                `Showing ${startIdx + 1}-${Math.min(endIdx, filteredProducts.length)} of ${filteredProducts.length} products`;
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let paginationHTML = `
+                <button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} aria-label="Previous page">←</button>
+            `;
+
+            if (totalPages <= 7) {
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHTML += `
+                        <button class="page-btn ${i === currentPage ? 'active' : ''}" 
+                                onclick="changePage(${i})"
+                                aria-label="Page ${i}"
+                                ${i === currentPage ? 'aria-current="page"' : ''}>
+                            ${i}
+                        </button>
+                    `;
+                }
+            } else {
+                paginationHTML += `<button class="page-btn ${currentPage === 1 ? 'active' : ''}" onclick="changePage(1)" aria-label="Page 1">1</button>`;
+                
+                if (currentPage > 3) {
+                    paginationHTML += `<span class="page-dots">...</span>`;
+                }
+
+                let start = Math.max(2, currentPage - 1);
+                let end = Math.min(totalPages - 1, currentPage + 1);
+
+                for (let i = start; i <= end; i++) {
+                    paginationHTML += `
+                        <button class="page-btn ${i === currentPage ? 'active' : ''}" 
+                                onclick="changePage(${i})"
+                                aria-label="Page ${i}"
+                                ${i === currentPage ? 'aria-current="page"' : ''}>
+                            ${i}
+                        </button>
+                    `;
+                }
+
+                if (currentPage < totalPages - 2) {
+                    paginationHTML += `<span class="page-dots">...</span>`;
+                }
+
+                paginationHTML += `<button class="page-btn ${currentPage === totalPages ? 'active' : ''}" onclick="changePage(${totalPages})" aria-label="Page ${totalPages}">${totalPages}</button>`;
+            }
+
+            paginationHTML += `
+                <button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Next page">→</button>
+            `;
+
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            renderProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const skinTypeFilter = document.getElementById('skinTypeFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                    product.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                const matchesSkinType = !skinTypeFilter || product.skinType === skinTypeFilter;
+                
+                let matchesPrice = true;
+                if (priceFilter) {
+                    const [min, max] = priceFilter.split('-').map(Number);
+                    matchesPrice = max ? (product.price >= min && product.price <= max) : (product.price >= min);
+                }
+
+                return matchesSearch && matchesCategory && matchesSkinType && matchesPrice;
+            });
+
+            currentPage = 1;
+            renderProducts();
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('skinTypeFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            applyFilters();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        document.getElementById('skinTypeFilter').addEventListener('change', applyFilters);
+        document.getElementById('priceFilter').addEventListener('change', applyFilters);
+
+        renderProducts();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
